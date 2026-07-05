@@ -9,18 +9,18 @@
   }
 
   :root {
-    --bg: #0a0b0d;
-    --bg-raised: #131417;
-    --bg-card: #17181c;
-    --hairline: #2a2c31;
-    --hairline-soft: #1e2024;
-    --ink: #eeece5;
-    --ink-dim: #93959c;
-    --ink-faint: #5c5e65;
-    --amber: #ffb020;
-    --amber-dim: #8a5c1c;
-    --amber-wash: rgba(255, 176, 32, 0.08);
-    --cyan: #5fd4d6;
+    --bg: #0a0d0b;
+    --bg-raised: #10140f;
+    --bg-card: #141813;
+    --hairline: #263029;
+    --hairline-soft: #1b221c;
+    --ink: #ecefe9;
+    --ink-dim: #97a097;
+    --ink-faint: #58625a;
+    --green: #33e08a;
+    --green-dim: #1f7a4f;
+    --green-soft: #9df0c4;
+    --green-wash: rgba(51, 224, 138, 0.08);
     --font-display: 'Oswald', 'Arial Narrow', sans-serif;
     --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
     --font-mono: 'SF Mono', ui-monospace, 'Menlo', 'Consolas', monospace;
@@ -39,10 +39,10 @@
 
   a { color: inherit; }
 
-  ::selection { background: var(--amber); color: #1a1200; }
+  ::selection { background: var(--green); color: #04170d; }
 
   :focus-visible {
-    outline: 2px solid var(--amber);
+    outline: 2px solid var(--green);
     outline-offset: 3px;
   }
 
@@ -68,7 +68,7 @@
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(10, 11, 13, 0.82);
+    background: rgba(10, 13, 11, 0.82);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--hairline-soft);
   }
@@ -82,27 +82,11 @@
     letter-spacing: 0.06em;
     color: var(--ink-dim);
   }
-  .rec {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  .wordmark {
     text-transform: uppercase;
+    color: var(--ink-dim);
   }
-  .rec-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #ff4d4d;
-    box-shadow: 0 0 8px #ff4d4d;
-    animation: pulse 2.2s ease-in-out infinite;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .rec-dot { animation: none; }
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.25; }
-  }
+  .wordmark b { color: var(--ink); font-weight: 500; }
   .topbar-links {
     display: flex;
     gap: 20px;
@@ -114,7 +98,7 @@
     padding-bottom: 2px;
     transition: color 0.15s, border-color 0.15s;
   }
-  .topbar-links a:hover { color: var(--amber); border-color: var(--amber); }
+  .topbar-links a:hover { color: var(--green); border-color: var(--green); }
 
   /* ---------- hero ---------- */
   .hero {
@@ -126,7 +110,7 @@
     font-size: 12px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--amber);
+    color: var(--green);
     margin: 0 0 18px;
   }
   .eyebrow::before { content: '▸ '; }
@@ -140,6 +124,20 @@
     letter-spacing: 0.005em;
     margin: 0;
     text-wrap: balance;
+    background: linear-gradient(100deg, var(--ink) 45%, var(--green-soft) 68%, var(--green) 82%, var(--ink) 100%);
+    background-size: 260% 100%;
+    background-position: 0% 0%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: sheen 7s ease-in-out infinite;
+  }
+  @keyframes sheen {
+    0%, 100% { background-position: 0% 0%; }
+    50% { background-position: 100% 0%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    h1.name { animation: none; background-position: 0% 0%; }
   }
   .role-line {
     font-family: var(--font-display);
@@ -158,46 +156,128 @@
     margin: 28px 0 0;
   }
 
-  /* scrubber */
-  .scrubber {
-    margin-top: 48px;
+  /* ---------- milestone timeline (hero) ---------- */
+  .milestones {
+    margin-top: 56px;
     border: 1px solid var(--hairline);
     background: var(--bg-raised);
     border-radius: 3px;
-    padding: 14px 18px 16px;
+    padding: 36px 28px 26px;
   }
-  .scrubber-meta {
-    display: flex;
-    justify-content: space-between;
+  .milestones-label {
     font-family: var(--font-mono);
     font-size: 11px;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--ink-faint);
-    margin-bottom: 10px;
-    font-variant-numeric: tabular-nums;
+    margin: 0 0 30px;
   }
-  .scrubber-track {
+  .milestone-rail {
     position: relative;
-    height: 34px;
+    height: 210px;
   }
-  .scrubber-track canvas {
+  .milestone-rail svg {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    display: block;
+    overflow: visible;
   }
-  .scrubber-playhead {
+  .milestone-rail path.growth-path {
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .milestone-rail.in-view path.growth-path { stroke-dashoffset: 0; }
+  .milestone-node {
     position: absolute;
-    top: -4px;
-    bottom: -4px;
-    width: 2px;
-    background: var(--amber);
-    box-shadow: 0 0 6px var(--amber);
-    left: 0%;
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    text-align: center;
+    width: 190px;
   }
+  .milestone-rail.in-view .milestone-node {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .milestone-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--green);
+    margin: 0 auto 14px;
+    box-shadow: 0 0 0 4px var(--green-wash);
+  }
+  .milestone-org {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-stretch: 85%;
+    text-transform: uppercase;
+    font-size: 17px;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+  .milestone-date {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--green);
+    margin-top: 4px;
+    letter-spacing: 0.03em;
+  }
+  .milestone-note {
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+  @media (max-width: 640px) {
+    .milestone-rail { height: 340px; }
+    .milestone-node { width: 130px; }
+  }
+
+  /* ---------- ticker ---------- */
+  .ticker {
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    background: var(--bg-raised);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-track {
+    display: inline-flex;
+    animation: ticker-scroll 32s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation-play-state: paused; }
+  }
+  @keyframes ticker-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    padding: 12px 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-right: 1px solid var(--hairline-soft);
+  }
+  .ticker-item .arrow { color: var(--green); }
+  .ticker-item b { color: var(--ink); font-weight: 500; }
 
   /* ---------- stats strip ---------- */
   .stats {
-    border-top: 1px solid var(--hairline);
     border-bottom: 1px solid var(--hairline);
     background: linear-gradient(180deg, var(--bg-raised), var(--bg));
   }
@@ -209,17 +289,23 @@
   .stat {
     padding: 34px 20px;
     border-left: 1px solid var(--hairline-soft);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.2s ease, background 0.2s ease;
   }
+  .stat.in-view { opacity: 1; transform: translateY(0); }
+  .stat:hover { background: var(--green-wash); }
   .stat:first-child { border-left: none; }
   .stat-num {
     font-family: var(--font-display);
     font-weight: 600;
     font-stretch: 85%;
     font-size: clamp(30px, 4vw, 44px);
-    color: var(--amber);
+    color: var(--green);
     font-variant-numeric: tabular-nums;
     line-height: 1;
   }
+  .stat-num .arrow { font-size: 0.5em; vertical-align: middle; margin-right: 4px; }
   .stat-label {
     margin-top: 10px;
     font-family: var(--font-mono);
@@ -320,6 +406,11 @@
     border: 1px solid var(--hairline);
     border-radius: 2px;
     margin-bottom: 24px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .clip-body:hover {
+    border-color: var(--green-dim);
+    transform: translateX(3px);
   }
   .clip-body::before {
     content: '';
@@ -329,11 +420,11 @@
     width: 9px;
     height: 9px;
     background: var(--bg);
-    border: 2px solid var(--amber-dim);
+    border: 2px solid var(--green-dim);
     border-radius: 50%;
     transition: border-color 0.3s;
   }
-  .clip.in-view .clip-body::before { border-color: var(--amber); }
+  .clip.in-view .clip-body::before { border-color: var(--green); }
   @media (max-width: 640px) {
     .clip-body::before { left: -30px; }
   }
@@ -348,7 +439,7 @@
   }
   .clip-org {
     font-size: 14px;
-    color: var(--amber);
+    color: var(--green);
     margin: 3px 0 0;
   }
   .clip-loc {
@@ -402,7 +493,12 @@
     font-stretch: 90%;
     font-size: 16px;
     letter-spacing: 0.01em;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease, background 0.2s ease, color 0.2s ease;
   }
+  .credit-card.in-view { opacity: 1; transform: translateY(0); }
+  .credit-card:hover { background: var(--green-wash); color: var(--green-soft); }
   @media (max-width: 640px) {
     .credits-grid { grid-template-columns: repeat(2, 1fr); }
   }
@@ -430,8 +526,10 @@
     background: var(--bg-raised);
     padding: 7px 12px;
     border-radius: 2px;
+    transition: border-color 0.2s ease, color 0.2s ease;
   }
-  .tag::before { content: '#'; color: var(--amber); margin-right: 2px; }
+  .tag::before { content: '#'; color: var(--green); margin-right: 2px; }
+  .tag:hover { border-color: var(--green); color: var(--green-soft); }
 
   .honors-list {
     margin: 0;
@@ -452,7 +550,7 @@
     content: '★';
     position: absolute;
     left: 0;
-    color: var(--amber);
+    color: var(--green);
     font-size: 11px;
     top: 3px;
   }
@@ -470,7 +568,9 @@
     padding: 13px 0;
     border-bottom: 1px solid var(--hairline-soft);
     color: var(--ink-dim);
+    transition: background 0.15s ease;
   }
+  .reel-row:hover { background: var(--green-wash); }
   .reel-row .reel-title { color: var(--ink); }
   .reel-row .reel-date { color: var(--ink-faint); text-align: right; font-variant-numeric: tabular-nums; }
   @media (max-width: 640px) {
@@ -518,14 +618,14 @@
     text-decoration: none;
     border-bottom: 1px solid var(--hairline);
   }
-  .footer-row a:hover { color: var(--amber); border-color: var(--amber); }
+  .footer-row a:hover { color: var(--green); border-color: var(--green); }
 </style>
 
 <div class="grain"></div>
 
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <div class="rec"><span class="rec-dot"></span> Rec — Career Reel</div>
+    <div class="wordmark"><b>Louis Callaghan</b> — Career Reel</div>
     <div class="topbar-links">
       <a href="https://www.linkedin.com/in/louis-callaghan/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.louiscallaghan.com/" target="_blank" rel="noopener">Portfolio</a>
@@ -541,25 +641,45 @@
     <p class="role-line">Head of Media Growth <b>@ FLIGHTSTORY</b></p>
     <p class="tagline">Eight years directing, editing and scaling video content across YouTube, TikTok, Instagram and Snapchat — from Team GB athletes to Julius Dein to ITV's biggest formats. 18+ billion views and counting.</p>
 
-    <div class="scrubber">
-      <div class="scrubber-meta">
-        <span>2017 — BOURNEMOUTH UNI</span>
-        <span id="playhead-label">PRESENT — FLIGHTSTORY</span>
-      </div>
-      <div class="scrubber-track">
-        <canvas id="waveform" width="900" height="68"></canvas>
-        <div class="scrubber-playhead" style="left: 100%;"></div>
+    <div class="milestones">
+      <p class="milestones-label">Growth trajectory — three chapters</p>
+      <div class="milestone-rail" id="milestone-rail">
+        <svg viewBox="0 0 900 210" preserveAspectRatio="none">
+          <path class="growth-path" pathLength="1000" d="M 95,168 Q 280,150 450,100 T 805,42" />
+        </svg>
+        <div class="milestone-node" style="left:10.5%; top:80%;">
+          <div class="milestone-dot"></div>
+          <div class="milestone-org">Julius Dein</div>
+          <div class="milestone-date">2021</div>
+          <div class="milestone-note">16B+ views, 750K → 7.5M subs</div>
+        </div>
+        <div class="milestone-node" style="left:50%; top:47.5%;">
+          <div class="milestone-dot"></div>
+          <div class="milestone-org">ITV Studios</div>
+          <div class="milestone-date">2022 — 2025</div>
+          <div class="milestone-note">Head of Digital, Potato TV — 50M+ views / mo</div>
+        </div>
+        <div class="milestone-node" style="left:89.5%; top:20%;">
+          <div class="milestone-dot"></div>
+          <div class="milestone-org">Flightstory</div>
+          <div class="milestone-date">2025 — Present</div>
+          <div class="milestone-note">Head of Media Growth — 10B+ views</div>
+        </div>
       </div>
     </div>
   </section>
 
+  <div class="ticker">
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+
   <section class="stats">
     <div class="wrap">
-      <div class="stats-grid">
-        <div class="stat"><div class="stat-num" data-count="18" data-suffix="B+">0</div><div class="stat-label">Lifetime views generated</div></div>
-        <div class="stat"><div class="stat-num" data-count="4" data-suffix="M+">0</div><div class="stat-label">Followers scaled at FlightSocials</div></div>
-        <div class="stat"><div class="stat-num" data-count="50" data-suffix="M+">0</div><div class="stat-label">Monthly organic views, ITV / Potato</div></div>
-        <div class="stat"><div class="stat-num" data-count="40" data-suffix="+">0</div><div class="stat-label">Social accounts managed at once</div></div>
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat"><div class="stat-num"><span class="arrow">▲</span><span data-count="18" data-suffix="B+">0</span></div><div class="stat-label">Lifetime views generated</div></div>
+        <div class="stat"><div class="stat-num"><span class="arrow">▲</span><span data-count="4" data-suffix="M+">0</span></div><div class="stat-label">Followers scaled at FlightSocials</div></div>
+        <div class="stat"><div class="stat-num"><span class="arrow">▲</span><span data-count="50" data-suffix="M+">0</span></div><div class="stat-label">Monthly organic views, ITV / Potato</div></div>
+        <div class="stat"><div class="stat-num"><span class="arrow">▲</span><span data-count="40" data-suffix="+">0</span></div><div class="stat-label">Social accounts managed at once</div></div>
       </div>
     </div>
   </section>
@@ -777,6 +897,15 @@
     { title: 'Work Experience', place: 'Surrey Hills Community Radio', date: 'JUL 2016' }
   ];
 
+  var tickerItems = [
+    '10B+ views at Flightstory',
+    '50M+ monthly views at ITV Studios',
+    '16B+ views generated at Julius Dein',
+    '4M+ followers scaled',
+    '40+ social accounts managed',
+    '18B+ lifetime views'
+  ];
+
   // ---- render experience timeline ----
   var timelineEl = document.getElementById('timeline');
   experience.forEach(function (job) {
@@ -839,24 +968,38 @@
     reelEl.appendChild(row);
   });
 
-  // ---- scroll reveal ----
-  var clips = document.querySelectorAll('.clip');
-  if ('IntersectionObserver' in window && !reduceMotion) {
+  // ---- render ticker (duplicated for seamless loop) ----
+  var tickerEl = document.getElementById('ticker-track');
+  var tickerHtml = tickerItems.map(function (t) {
+    return '<span class="ticker-item"><span class="arrow">▲</span>' + t + '</span>';
+  }).join('');
+  tickerEl.innerHTML = tickerHtml + tickerHtml;
+
+  // ---- generic scroll reveal ----
+  function revealOnScroll(selector, className) {
+    var els = document.querySelectorAll(selector);
+    if (!('IntersectionObserver' in window) || reduceMotion) {
+      els.forEach(function (el) { el.classList.add(className || 'in-view'); });
+      return;
+    }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
-          e.target.classList.add('in-view');
+          e.target.classList.add(className || 'in-view');
           io.unobserve(e.target);
         }
       });
     }, { threshold: 0.15 });
-    clips.forEach(function (c) { io.observe(c); });
-  } else {
-    clips.forEach(function (c) { c.classList.add('in-view'); });
+    els.forEach(function (el) { io.observe(el); });
   }
 
+  revealOnScroll('.clip');
+  revealOnScroll('.stat');
+  revealOnScroll('.credit-card');
+  revealOnScroll('#milestone-rail');
+
   // ---- count-up stats ----
-  var statEls = document.querySelectorAll('.stat-num');
+  var statEls = document.querySelectorAll('.stat-num span[data-count]');
   function animateCount(el) {
     var target = parseInt(el.getAttribute('data-count'), 10);
     var suffix = el.getAttribute('data-suffix') || '';
@@ -884,27 +1027,6 @@
     statEls.forEach(function (s) { statIo.observe(s); });
   } else {
     statEls.forEach(animateCount);
-  }
-
-  // ---- waveform canvas ----
-  var canvas = document.getElementById('waveform');
-  if (canvas) {
-    var ctx = canvas.getContext('2d');
-    var w = canvas.width, h = canvas.height;
-    var bars = 140;
-    var barW = w / bars;
-    ctx.fillStyle = 'rgba(255,176,32,0.55)';
-    var seed = 7;
-    function rand() {
-      seed = (seed * 9301 + 49297) % 233280;
-      return seed / 233280;
-    }
-    for (var i = 0; i < bars; i++) {
-      var t = i / bars;
-      var envelope = 0.25 + 0.75 * Math.sin(t * Math.PI);
-      var amp = envelope * (0.3 + rand() * 0.7) * (h / 2 - 3);
-      ctx.fillRect(i * barW + 1, h / 2 - amp, Math.max(barW - 2, 1), amp * 2);
-    }
   }
 })();
 </script>
